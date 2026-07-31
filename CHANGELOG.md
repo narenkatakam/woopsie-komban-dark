@@ -4,6 +4,32 @@ All notable changes to Woopsie Komban Dark will be documented here.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] — 2026-07-31
+
+Catch-up release for VS Code 1.131. The theme was authored against the May 2026 color registry; three months of releases added new UI surfaces whose color keys the theme didn't define, so those elements fell back to VS Code's stock dark values and read as foreign against the warm palette.
+
+### Added
+- **137 color keys**, taking coverage from 342 → 479. Every key was validated against the color registry extracted from the VS Code 1.131.0 build, so there are no invented or misspelled ids.
+- **Chat panel** — `chat.avatarBackground`, `chat.checkpointSeparator`, `chat.slashCommandBackground` / `Foreground`, `chat.requestCodeBorder`, `chat.editedFileForeground`, `chat.linesAdded` / `linesRemovedForeground`, `chat.thinkingShimmer`. Previously stock `#1f1f1f` panels and `#85b6ff` blue slash commands against the earth-orange accent.
+- **Agents / sessions surface** — `agentsNewSessionButton.hoverBackground`, `agentsVoice.speaking*`, `agentStatusIndicator.background`.
+- **Charts and gauge** — full `charts.*`, `chart.*` and `gauge.*` sets mapped onto the theme's syntax palette.
+- **Activity bar (top position)** — `activityBarTop.*` was rendering stock `#E7E7E7`; now matches the side-position activity bar. Plus `activityErrorBadge` / `activityWarningBadge` backgrounds.
+- **Suggest-widget symbol icons** — `symbolIcon.*` and `terminalSymbolIcon.*` remapped from Dark+ defaults to this theme's own syntax colors, so IntelliSense icons agree with the code they describe.
+- **Merge editor and diff** — `mergeEditor.*` conflict/change colors and `diffEditor.unchangedCodeBackground` / `move.border` / `moveActive.border` harmonized to the theme's added/deleted/warning hues.
+- **Terminal** — `terminal.initialHintForeground`, `terminalStickyScrollHover.background`, `terminalOverviewRuler.cursorForeground`, `terminalCommandDecoration.*`.
+- **Base tokens with wide reach** — `disabledForeground`, `strongForeground`, `textSeparator.foreground`, `textCodeBlock` / `textPreformat.background`, `sash.hoverBorder`, `toolbar.hoverBackground` / `activeBackground`, `inputOption.hoverBackground`, `tree.tableColumnsBorder`, `minimap.background`, `editorIndentGuide.background1` / `activeBackground1`.
+- Editor detail surfaces: `editorActiveLineNumber.foreground`, `editorGhostText.foreground`, `editor.placeholder.foreground`, inline values, stack-frame highlights, linked editing, fold placeholder, and the grey `editorOverviewRuler.*` word/selection highlights.
+
+### Deliberately left stock
+- **`debugIcon.*` (15 keys)** — the run/stop/pause/step colors encode debugger state; retinting them to the palette costs more in meaning than it gains in coherence.
+- **`scmGraph.*` (9 keys)** — VS Code ships a colorblind-safe categorical palette for branch lines. Not worth overriding.
+- **`editorIndentGuide.background2–6` and `editorBracketPairGuide.*`** — default to fully transparent by design; they only activate with bracket-pair colorization, which this theme sets separately.
+- Alias-defaulting keys (229 of the 600 undefined) already resolve to colors this theme sets, so they self-correct and need no entry.
+
+### Notes
+- No existing color value was changed; this release is purely additive. Syntax highlighting, `tokenColors`, and `semanticTokenColors` are untouched.
+- `engines.vscode` stays at `^1.85.0` — older VS Code versions simply ignore color ids they don't know.
+
 ## [0.1.1] — 2026-05-06
 
 ### Changed
