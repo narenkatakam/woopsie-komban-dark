@@ -480,7 +480,13 @@
     "notebookEditorOverviewRuler.runningCellForeground": "#73b00a",
     "testing.message.error.badgeBackground": "#f75464",
     "testing.message.error.badgeBorder": "#f75464",
-    "walkthrough.stepTitle.foreground": "#dfe1e5"
+    "walkthrough.stepTitle.foreground": "#dfe1e5",
+    "surface.border": "#00000000",
+    "agentsPanel.border": "#00000000",
+    "button.secondaryBorder": "#00000000",
+    "agentFeedbackEditorWidget.border": "#25262a",
+    "commandCenter.activeBorder": "#2b2d30",
+    "commandCenter.inactiveBorder": "#2b2d30"
   },
   "tokenColors": [
     {

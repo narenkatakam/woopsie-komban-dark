@@ -65,6 +65,7 @@ Woopsie Komban Dark adapts the palette and applies it as a **standalone, MIT-lic
 
 ## Versions
 
+- **0.2.1** — Killed the 1px part outlines introduced by VS Code 1.131's experimental modern-UI layout (`surface.border` and friends now transparent). Seamless again.
 - **0.2.0** — VS Code 1.131 catch-up. +137 color keys (342 → 479) covering the chat panel, agents/sessions surface, charts and gauge, top-position activity bar, suggest-widget symbol icons, merge editor, and terminal decorations. Purely additive — no existing color changed.
 - **0.1.1** — UI accent migration from sky blue to Anthropic-influenced earth orange.
 - **0.1.0** — Initial release. Color theme only. No CSS, no install scripts.

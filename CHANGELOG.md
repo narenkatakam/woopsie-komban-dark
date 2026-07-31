@@ -4,6 +4,21 @@ All notable changes to Woopsie Komban Dark will be documented here.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.1] — 2026-07-31
+
+### Fixed
+- **Removed the 1px outlines that appeared around the sidebar, auxiliary bar, panel, and editor group.** VS Code 1.131 ships an experimental "modern UI" layout (`workbench.experimental.modernUI`, gated by `.floating-panels`) that gives each workbench part a margin and `border: 1px solid var(--vscode-surface-border)`. `surface.border` is a new color key defaulting to `foreground` at 15% alpha — on this theme that resolves to `#313236` against the `#181a1d` canvas, which is exactly the line users were seeing. The theme is seamless by design, so `surface.border` is now explicitly transparent.
+- `agentsPanel.border` — same `foreground` @ 15% default, same visible line on the agents panel. Now transparent.
+- `button.secondaryBorder` — `foreground` @ 15% outline sitting on top of the theme's already-filled `#3c3f41` secondary buttons. Now transparent.
+
+### Changed
+- `agentFeedbackEditorWidget.border` now matches `editorWidget.border` (`#25262a`) instead of `foreground` @ 35%.
+- `commandCenter.activeBorder` and `commandCenter.inactiveBorder` now match the theme's existing `commandCenter.border` (`#2b2d30`) instead of deriving from title-bar foregrounds.
+
+### Notes
+- This is a theme-level fix: the modern-UI margins remain, but they render against the canvas colour so the layout still reads as seamless. To opt out of the new layout entirely and restore flush workbench parts, set `"workbench.experimental.modernUI": false` — the setting's registered default is `false`, but it carries `experiment: { mode: "auto" }`, so VS Code can enable it remotely without the user changing anything.
+- Colour keys: 479 → 485.
+
 ## [0.2.0] — 2026-07-31
 
 Catch-up release for VS Code 1.131. The theme was authored against the May 2026 color registry; three months of releases added new UI surfaces whose color keys the theme didn't define, so those elements fell back to VS Code's stock dark values and read as foreign against the warm palette.
