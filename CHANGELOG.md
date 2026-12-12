@@ -4,6 +4,11 @@ All notable changes to Woopsie Komban Dark will be documented here.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- `assets/preview.png` — the README's hero image, which was referenced but never committed. Real VS Code workbench (code-server 4.150), TypeScript sample, JetBrains Mono 14 / 1.6 line height, rendered at 2x (3200×2000).
+
 ## [0.2.1] — 2026-07-31
 
 ### Fixed
